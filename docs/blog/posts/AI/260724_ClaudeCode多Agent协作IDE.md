@@ -1,7 +1,7 @@
 ---
 date: 2026-07-24
 categories:
-    - AI
+    - AI工具
 tags:
     - AI
     - Orca
@@ -9,25 +9,25 @@ tags:
     - AI IDE
 ---
 
-# Claude Code + Codex + OpenCode 一起上，这个IDE把多AI协作玩明白了！
+# Orca：这个IDE把多AI协作玩明白了！
 
-> **公众号原文**：[Claude Code + Codex + OpenCode 一起上，这个IDE把多AI协作玩明白了！](https://mp.weixin.qq.com/s/yZTSOsd8fcNeFG8WLYno8g)
->
-> 作者：小知 · 公众号：AI开源无界 · 2026-07-24
+!!! quote "公众号原文"
 
-我现在干活的日常是这样的：Claude Code 开一个窗口，Codex 开一个窗口，哪个卡住了就切过去接着催。窗口开到四五个之后，事情就乱了。哪个 agent 改的是哪个分支，谁跑完了谁还在转圈，全靠脑子记。
+    [Claude Code + Codex + OpenCode 一起上，这个IDE把多AI协作玩明白了！](https://mp.weixin.qq.com/s/yZTSOsd8fcNeFG8WLYno8g)
 
-GitHub 上有个项目就是治这个的，叫 Orca。今年 3 月才开源，到现在四个多月，Star 已经冲到 2.6 万，这个涨速在今年的开源项目里排得上号。我翻了两天它的文档和代码，这篇把它讲清楚。
+我现在干活的日常是这样的：Claude Code 开一个窗口，Codex 开一个窗口，哪个卡住了就切过去接着催。窗口开到四五个之后，事情就乱了。哪个 Agent 改的是哪个分支，谁跑完了谁还在转圈，全靠脑子记。
+
+GitHub 上有个项目 **Orca** 就是专门解决这个问题的，该项目2026年3月才开源，截止26年12月 Star 已经冲到 13 万，这个涨速在今年的开源项目里排得上号。
 
 <!-- more -->
 
 ## 1. Orca 是什么
 
-Orca 不是模型，也不卖模型。它是一个桌面 IDE，官方自己造了个词叫 ADE，Agent Development Environment。它干的事就一件：**把我们已经在用的 Claude Code、Codex、OpenCode、Cursor CLI 这些 agent 装进一个窗口管起来，让它们并排干活。**
+Orca 不是模型，也不卖模型。它是一个桌面 IDE，官方自己造了个词叫 ADE，Agent Development Environment。它干的事就一件：**把我们已经在用的 Claude Code、Codex、OpenCode、Cursor CLI 这些 Agent 装进一个窗口管起来，让它们并排干活。**
 
 几个硬信息摆在这：
 
-- 背后是 stablyai，YC 投过的团队
+- 背后是 stablyai（YC 投过的团队）
 - 代码基本是 TypeScript，桌面端用的 Electron，macOS、Windows、Linux 都有安装包
 - MIT 协议，随便用
 - 更新快得离谱，我写文章这会儿版本号刷到 v1.4.152，一天能出一两个版本
@@ -41,7 +41,7 @@ Orca 工作台：Claude Code 与 OpenCode 在独立 worktree 中并排运行，�
 
 ### 2.1 一个 prompt，五个 agent 一起跑
 
-这是 Orca 的核心玩法。同一个任务，我们可以一键分发给好几个 agent，每个 agent 待在自己独立的 git worktree 里，互不干扰。跑完对比结果，谁改得好就合谁。
+这是 Orca 的核心玩法。针对同一个任务，我们可以一键分发给好几个 agent，每个 agent 待在自己独立的 git worktree 里，互不干扰。**跑完对比结果，谁改得好就合谁**。
 
 有个细节我很喜欢：这些 worktree 是真 git worktree，不是什么私有格式。我们随时 cd 进去用原生 git 命令，Orca 不拦着。
 
